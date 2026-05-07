@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LinguaBot — AI Language Tutor</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-icon">🌐</span>
+      <span class="brand-name">LinguaBot</span>
+    </div>
+
+    <div class="config-section">
+      <label class="config-label">Learning Language</label>
+      <select id="language-select" class="config-select">
+        <option value="French">🇫🇷 French</option>
+        <option value="Spanish">🇪🇸 Spanish</option>
+        <option value="Japanese">🇯🇵 Japanese</option>
+        <option value="Tamil">🇮🇳 Tamil</option>
+      </select>
+    </div>
+
+    <div class="config-section">
+      <label class="config-label">Your Level</label>
+      <div class="level-buttons">
+        <button class="level-btn active" data-level="beginner">Beginner</button>
+        <button class="level-btn" data-level="intermediate">Intermediate</button>
+        <button class="level-btn" data-level="advanced">Advanced</button>
+      </div>
+    </div>
+
+    <div class="config-section">
+      <label class="config-label">Mode</label>
+      <div class="mode-buttons">
+        <button class="mode-btn active" data-mode="chat">
+          <span class="mode-icon">💬</span> Chat Practice
+        </button>
+        <button class="mode-btn" data-mode="grammar">
+          <span class="mode-icon">📝</span> Grammar Check
+        </button>
+        <button class="mode-btn" data-mode="quiz">
+          <span class="mode-icon">🎯</span> Vocab Quiz
+        </button>
+      </div>
+    </div>
+
+    <div class="xp-section">
+      <div class="xp-label">
+        <span>Session XP</span>
+        <span id="xp-count" class="xp-value">0 XP</span>
+      </div>
+      <div class="xp-bar-bg">
+        <div id="xp-bar" class="xp-bar-fill"></div>
+      </div>
+      <div class="streak-row">
+        <span class="streak-fire">🔥</span>
+        <span id="streak-count">0 streak</span>
+      </div>
+    </div>
+
+    <button class="clear-btn" id="clear-btn">↺ New Session</button>
+  </aside>
+
+  <!-- ── MAIN AREA ── -->
+  <main class="main">
+
+    <!-- CHAT MODE -->
+    <section id="chat-section" class="section active">
+      <div class="section-header">
+        <h1 class="section-title">Chat Practice</h1>
+        <p class="section-sub" id="chat-subtitle">Practicing <strong>French</strong> · Beginner</p>
+      </div>
+      <div class="chat-window" id="chat-window">
+        <div class="message bot-message intro-msg">
+          <div class="msg-avatar">🤖</div>
+          <div class="msg-bubble">
+            <p>Bonjour! I'm LinguaBot 🌐</p>
+            <p>Select a language and start chatting! I'll respond in your target language, correct your mistakes, and give you pronunciation tips.</p>
+          </div>
+        </div>
+      </div>
+      <div class="input-row">
+        <input type="text" id="chat-input" class="chat-input" placeholder="Type in any language… I'll guide you!" />
+        <button class="send-btn" id="send-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- GRAMMAR MODE -->
+    <section id="grammar-section" class="section">
+      <div class="section-header">
+        <h1 class="section-title">Grammar Check</h1>
+        <p class="section-sub">Paste your sentence — I'll correct and explain every mistake.</p>
+      </div>
+      <div class="grammar-area">
+        <textarea id="grammar-input" class="grammar-textarea" placeholder="Type or paste a sentence in your target language here…"></textarea>
+        <button class="primary-btn" id="grammar-btn">Check Grammar ✦</button>
+      </div>
+      <div id="grammar-result" class="grammar-result hidden"></div>
+    </section>
+
+    <!-- QUIZ MODE -->
+    <section id="quiz-section" class="section">
+      <div class="section-header">
+        <h1 class="section-title">Vocab Quiz</h1>
+        <p class="section-sub">Test your vocabulary — earn XP for every correct answer!</p>
+      </div>
+      <div id="quiz-container" class="quiz-container">
+        <button class="primary-btn" id="start-quiz-btn">Generate Quiz ✦</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
